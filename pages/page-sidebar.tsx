@@ -1,12 +1,12 @@
 import { useAgilityAppSDK, pageMethods, IPageItem } from "@agility/app-sdk"
-import "@agility/plenum-ui/lib/tailwind.css"
+import "@agility/plenum-ui/dist/tailwind.css"
 import { useEffect, useState } from "react"
 import FetchJSON from "@/components/FetchJSON"
 import Loader from "@/components/Loader"
 import { getApiBaseUrl } from "@/lib/getApiBaseUrl"
 
 export default function PageSidebar() {
-	const { initializing, instance, locale } = useAgilityAppSDK()
+	const { initializing, instance, locale, theme } = useAgilityAppSDK()
 	const [pageItem, setPageItem] = useState<IPageItem | null>(null)
 
 	// The SDK doesn't surface the page item on the context, so request it explicitly.
@@ -35,6 +35,7 @@ export default function PageSidebar() {
 			entity="page"
 			// ItemContainerID is the page id used by the Content Fetch API (matches the manager's pageID).
 			entityID={pageItem.ItemContainerID}
+			theme={theme}
 			languageCode={pageItem.LanguageCode || locale}
 		/>
 	)

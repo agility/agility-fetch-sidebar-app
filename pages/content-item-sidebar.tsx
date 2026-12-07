@@ -1,11 +1,11 @@
 import { useAgilityAppSDK } from "@agility/app-sdk"
-import "@agility/plenum-ui/lib/tailwind.css"
+import "@agility/plenum-ui/dist/tailwind.css"
 import FetchJSON from "@/components/FetchJSON"
 import Loader from "@/components/Loader"
 import { getApiBaseUrl } from "@/lib/getApiBaseUrl"
 
 export default function ContentItemSidebar() {
-	const { initializing, instance, locale, contentItem } = useAgilityAppSDK()
+	const { initializing, instance, locale, theme, contentItem } = useAgilityAppSDK()
 
 	// Wait for the SDK to hand us the instance + the item we're rendering for.
 	if (initializing || !instance || !contentItem || !locale) {
@@ -21,6 +21,7 @@ export default function ContentItemSidebar() {
 			baseUrl={getApiBaseUrl(instance.guid)}
 			entity="item"
 			entityID={contentItem.contentID}
+			theme={theme}
 			languageCode={locale}
 		/>
 	)
