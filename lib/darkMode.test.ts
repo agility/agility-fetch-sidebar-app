@@ -21,7 +21,7 @@ const PLENUM_HUES = ["gray", "primary", "blue", "red", "rose", "green", "yellow"
 describe("dark mode", () => {
 	it("uses only colour classes Plenum defines, so they follow the mode", () => {
 		const offenders = files().flatMap((file) =>
-			[...read(file).matchAll(/\b(?:bg|text|border|border-r|ring|divide|outline)-([a-z]+)-(\d{2,3})(?:\/\d+)?\b/g)]
+			Array.from(read(file).matchAll(/\b(?:bg|text|border|border-r|ring|divide|outline)-([a-z]+)-(\d{2,3})(?:\/\d+)?\b/g))
 				.filter(([, hue]) => !PLENUM_HUES.includes(hue))
 				.map(([cls]) => `${file}: ${cls}`)
 		)
@@ -30,7 +30,7 @@ describe("dark mode", () => {
 
 	it("has no fixed black or white tints or hex colours in the components", () => {
 		const offenders = files().flatMap((file) =>
-			[...read(file).matchAll(/\b(?:bg|text|border)-(?:black|white)\/\d+|#[0-9a-fA-F]{3,6}\b/g)].map(([m]) => `${file}: ${m}`)
+			Array.from(read(file).matchAll(/\b(?:bg|text|border)-(?:black|white)\/\d+|#[0-9a-fA-F]{3,6}\b/g)).map(([m]) => `${file}: ${m}`)
 		)
 		expect(offenders).toEqual([])
 	})
