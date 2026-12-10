@@ -1,5 +1,5 @@
 import Head from "next/head"
-import '@agility/plenum-ui/lib/tailwind.css';
+import '@agility/plenum-ui/dist/tailwind.css';
 
 export default function Home() {
 	return (

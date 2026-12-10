@@ -1,10 +1,10 @@
 import cn from "classnames"
-import { getAPIKey } from "@agility/app-sdk"
+import { getAPIKey, IAppTheme } from "@agility/app-sdk"
 import { FiCopy, FiCheck, FiRefreshCw } from "react-icons/fi"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import SyntaxHighlighter from "react-syntax-highlighter"
-import { githubGist } from "react-syntax-highlighter/dist/cjs/styles/hljs"
 import Loader from "@/components/Loader"
+import { jsonStyle } from "@/lib/jsonStyle"
 
 type FetchMode = "live" | "preview"
 
@@ -16,6 +16,8 @@ interface Props {
 	/** The id of the item/page to fetch. */
 	entityID: number
 	languageCode: string
+	/** The Manager App's look, from the page's `useAgilityAppSDK()`: picks the JSON's colours for light or dark. */
+	theme?: IAppTheme | null
 }
 
 /**
@@ -26,7 +28,7 @@ interface Props {
  * `getAPIKey` message (no key configuration needed on the app), and the region
  * is baked into `baseUrl`.
  */
-export default function FetchJSON({ baseUrl, entity, entityID, languageCode }: Props) {
+export default function FetchJSON({ baseUrl, entity, entityID, languageCode, theme = null }: Props) {
 	const [mode, setMode] = useState<FetchMode>("live")
 	const [data, setData] = useState<unknown | null>(null)
 	const [loading, setLoading] = useState<boolean>(true)
@@ -156,7 +158,7 @@ export default function FetchJSON({ baseUrl, entity, entityID, languageCode }: P
 				) : prettyJSON ? (
 					<SyntaxHighlighter
 						language="json"
-						style={githubGist}
+						style={jsonStyle(theme)}
 						wrapLongLines
 						customStyle={{
 							margin: 0,

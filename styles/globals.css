@@ -4,8 +4,8 @@
 
 
 * {
-  /* set the default outline color on focus */
-  outline-color: #7933dd;
+  /* the default focus outline: Plenum's primary (blue in 2.7+, the Manager App's 2026 colours) */
+  outline-color: rgb(var(--primary-600));
 
 }
 
