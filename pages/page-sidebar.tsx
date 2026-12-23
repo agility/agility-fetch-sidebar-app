@@ -31,6 +31,7 @@ export default function PageSidebar() {
 
 	return (
 		<FetchJSON
+			guid={instance.guid}
 			baseUrl={getApiBaseUrl(instance.guid)}
 			entity="page"
 			// ItemContainerID is the page id used by the Content Fetch API (matches the manager's pageID).
