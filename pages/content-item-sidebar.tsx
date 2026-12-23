@@ -18,6 +18,7 @@ export default function ContentItemSidebar() {
 
 	return (
 		<FetchJSON
+			guid={instance.guid}
 			baseUrl={getApiBaseUrl(instance.guid)}
 			entity="item"
 			entityID={contentItem.contentID}

@@ -1,14 +1,18 @@
 import cn from "classnames"
-import { getAPIKey, IAppTheme } from "@agility/app-sdk"
+import { IAppTheme } from "@agility/app-sdk"
 import { FiCopy, FiCheck, FiRefreshCw } from "react-icons/fi"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import SyntaxHighlighter from "react-syntax-highlighter"
 import Loader from "@/components/Loader"
+import ApiCheck from "@/components/ApiCheck"
 import { jsonStyle } from "@/lib/jsonStyle"
+import { getApiKey } from "@/lib/apiKey"
 
 type FetchMode = "live" | "preview"
 
 interface Props {
+	/** The instance GUID, for the API Check's Management API call. */
+	guid: string
 	/** Content Fetch API base url, including the guid (e.g. https://api.aglty.io/{guid}). */
 	baseUrl: string
 	/** Which Fetch API endpoint to hit. */
@@ -28,7 +32,7 @@ interface Props {
  * `getAPIKey` message (no key configuration needed on the app), and the region
  * is baked into `baseUrl`.
  */
-export default function FetchJSON({ baseUrl, entity, entityID, languageCode, theme = null }: Props) {
+export default function FetchJSON({ guid, baseUrl, entity, entityID, languageCode, theme = null }: Props) {
 	const [mode, setMode] = useState<FetchMode>("live")
 	const [data, setData] = useState<unknown | null>(null)
 	const [loading, setLoading] = useState<boolean>(true)
@@ -54,9 +58,8 @@ export default function FetchJSON({ baseUrl, entity, entityID, languageCode, the
 
 		try {
 
-			//ask the manager for a ready-to-use API key of the right type
-			const apiKeyObject = await getAPIKey({ apiType, fullKey: true })
-			const apiKey = apiKeyObject.APIKey
+			//ask the manager for a ready-to-use API key of the right type (queued, see lib/apiKey)
+			const apiKey = await getApiKey(apiType)
 
 			if (!apiKey) {
 				setError(`No ${modeLabel} API key is available for this instance.`)
@@ -100,6 +103,7 @@ export default function FetchJSON({ baseUrl, entity, entityID, languageCode, the
 
 	return (
 		<div className="flex h-full w-full flex-col gap-3 px-6 pb-4 pt-3">
+			<ApiCheck guid={guid} baseUrl={baseUrl} entity={entity} entityID={entityID} languageCode={languageCode} />
 			<div>
 				<p className="text-sm text-gray-500">
 					The JSON returned by the Agility Content Fetch API for this {entity}.
